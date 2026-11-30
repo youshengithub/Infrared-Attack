@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Point a modulated infrared source at a camera. The flow estimator reads the flicker as motion, and a few dozen watts are enough to corrupt the field i">
+  <title>Infrared Attack · Shen You</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="gold">
+  <header class="mast">
+    <nav class="wrap">
+      <a class="name" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
+      <div class="links">
+        <a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a>
+      </div>
+      <a class="lang" href="zh.html" hreflang="zh-Hans">中文</a>
+    </nav>
+    <section class="wrap hero">
+      <p class="kicker">Physical-world attack on optical flow · arXiv:2607.26651</p>
+      <h1>Physically Real-time Infrared Attack against Optical Flow Estimation Networks</h1>
+      <p class="lead">Point a modulated infrared source at a camera. The flow estimator reads the flicker as motion, and a few dozen watts are enough to corrupt the field in real time.</p>
+      <p class="byline">arXiv:2607.26651 · Shen You, Wei Jiang, Jiarui Liu, Yijian Ye, Qiuzhen Lin, Xiangtao Li, Ka-Chun Wong</p>
+      <div class="cta"><a class="btn primary" href="#video">Watch the explainer ↓</a><a class="btn" href="https://arxiv.org/abs/2607.26651">arXiv</a><a class="btn" href="https://github.com/youshengithub/Infrared-Attack">Code</a></div>
+    </section>
+  </header>
+  <main class="wrap">
+    <section id="video">
+      <h2><span class="num">01</span>Explainer</h2>
+      <figure>
+        <div class="video-frame">
+          <video controls playsinline preload="none" poster="media/infrared.webp" aria-label="Infrared Attack English explainer">
+            <source src="media/infrared-en.mp4" type="video/mp4">
+            Your browser cannot play the video; download the <a href="media/infrared-en.mp4">MP4 file</a>.
+          </video>
+        </div>
+        <figcaption>4K explainer with English narration: why a flickering light source is indistinguishable from motion for an optical flow network.</figcaption>
+      </figure>
+    </section>
+
+    <section id="method">
+      <h2><span class="num">02</span>Method</h2>
+            <p class="body">The attack lives outside the camera model.</p>
+      <div class="points">
+        <div><strong>Modulated infrared source</strong><p>A light source the sensor can see and the eye cannot, switched fast enough to matter frame to frame.</p></div>
+        <div><strong>Brightness read as motion</strong><p>Optical flow assumes inter-frame brightness changes come from something moving; here nothing moves.</p></div>
+        <div><strong>No access required</strong><p>No access to the network, the video pipeline or the capture software — only a line of sight to the lens.</p></div>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2><span class="num">03</span>Results</h2>
+      <div class="metrics">
+      <div class="metric"><b>Real time</b><span>works at frame rate</span></div>
+      <div class="metric"><b>Black box</b><span>no model access needed</span></div>
+      <div class="metric"><b>Sensor-level</b><span>any estimator behind the camera</span></div>
+    </div>
+      <p class="body">The recordings below are from the physical setup: the same scene with and without the attack, followed by the best performing configuration.</p>
+      <p class="body">Because the perturbation enters at the sensor, the effect does not depend on which flow network is used; the paper measures several and reports the resulting flow error.</p>
+    </section>
+
+    <section id="recordings">
+      <h2><span class="num">04</span>Recordings</h2>
+      <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <figure>
+        <div class="video-frame"><video controls playsinline preload="none" src="demo/without_attack.mp4"></video></div>
+        <figcaption>Without the attack</figcaption>
+      </figure>
+      <figure>
+        <div class="video-frame"><video controls playsinline preload="none" src="demo/best_attack_performance.mp4"></video></div>
+        <figcaption>Best attack configuration</figcaption>
+      </figure>
+      </div>
+    </section>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Shen You · Research demos</span>
+      <a href="https://youshengithub.github.io/research-demos/">Back to the demos ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

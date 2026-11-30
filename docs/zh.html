@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把一束调制过的红外光对准摄像头。光流估计器会把这种闪烁当成运动，几十瓦就足以实时破坏光流场。">
+  <title>Infrared Attack · Shen You</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="gold">
+  <header class="mast">
+    <nav class="wrap">
+      <a class="name" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
+      <div class="links">
+        <a href="#video">讲解视频</a><a href="#method">方法</a><a href="#results">结果</a>
+      </div>
+      <a class="lang" href="index.html" hreflang="en">English</a>
+    </nav>
+    <section class="wrap hero">
+      <p class="kicker">光流的物理世界攻击 · arXiv:2607.26651</p>
+      <h1>Physically Real-time Infrared Attack against Optical Flow Estimation Networks</h1>
+      <p class="lead">把一束调制过的红外光对准摄像头。光流估计器会把这种闪烁当成运动，几十瓦就足以实时破坏光流场。</p>
+      <p class="byline">arXiv:2607.26651 · Shen You, Wei Jiang, Jiarui Liu, Yijian Ye, Qiuzhen Lin, Xiangtao Li, Ka-Chun Wong</p>
+      <div class="cta"><a class="btn primary" href="#video">观看讲解 ↓</a><a class="btn" href="https://arxiv.org/abs/2607.26651">arXiv</a><a class="btn" href="https://github.com/youshengithub/Infrared-Attack">代码仓库</a></div>
+    </section>
+  </header>
+  <main class="wrap">
+    <section id="video">
+      <h2><span class="num">01</span>讲解视频</h2>
+      <figure>
+        <div class="video-frame">
+          <video controls playsinline preload="none" poster="media/infrared.webp" aria-label="Infrared Attack 中文讲解视频">
+            <source src="media/infrared-zh.mp4" type="video/mp4">
+            你的浏览器不支持 video 标签，可以直接下载 <a href="media/infrared-zh.mp4">MP4 文件</a>。
+          </video>
+        </div>
+        <figcaption>4K 讲解（普通话旁白）：为什么闪烁的光源对光流网络来说和运动无法区分。</figcaption>
+      </figure>
+    </section>
+
+    <section id="method">
+      <h2><span class="num">02</span>方法</h2>
+            <p class="body">攻击发生在相机模型之外。</p>
+      <div class="points">
+        <div><strong>调制红外光源</strong><p>一种传感器看得见、人眼看不见的光源，切换速度足以逐帧产生影响。</p></div>
+        <div><strong>亮度被当成运动</strong><p>光流假设帧间亮度变化来自物体运动；这里什么都没动。</p></div>
+        <div><strong>无需任何接入</strong><p>不需要网络、视频管线或采集软件的权限 —— 只需要能照到镜头。</p></div>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2><span class="num">03</span>结果</h2>
+      <div class="metrics">
+      <div class="metric"><b>Real time</b><span>以帧率工作</span></div>
+      <div class="metric"><b>Black box</b><span>不需要模型内部</span></div>
+      <div class="metric"><b>Sensor-level</b><span>相机后任何估计器</span></div>
+    </div>
+      <p class="body">下面是物理装置上的实录：同一场景在受攻击与未受攻击时的对比，以及效果最好的一组配置。</p>
+      <p class="body">由于扰动是从传感器进入的，效果不取决于后端用哪个光流网络；论文测了多个网络，并报告对应的光流误差。</p>
+    </section>
+
+    <section id="recordings">
+      <h2><span class="num">04</span>实录</h2>
+      <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <figure>
+        <div class="video-frame"><video controls playsinline preload="none" src="demo/without_attack.mp4"></video></div>
+        <figcaption>未受攻击</figcaption>
+      </figure>
+      <figure>
+        <div class="video-frame"><video controls playsinline preload="none" src="demo/best_attack_performance.mp4"></video></div>
+        <figcaption>最佳攻击配置</figcaption>
+      </figure>
+      </div>
+    </section>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>游珅 · 研究演示</span>
+      <a href="https://youshengithub.github.io/research-demos/zh.html">返回演示页 ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
