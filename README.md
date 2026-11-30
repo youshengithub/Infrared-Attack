@@ -1,5 +1,7 @@
 # Infrared-Attack
 
+**[English](README.md) · [中文](README.zh-CN.md)**
+
 Demo recordings and the 4K explainer for **Physically Real-time Infrared Attack against Optical Flow Estimation Networks**.
 
 A modulated infrared light source is aimed at a camera. Because the optical flow estimator treats the induced
