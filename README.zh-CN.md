@@ -1,6 +1,6 @@
-**[English](README.md) · [中文](README.zh-CN.md)**
-
 # Infrared-Attack
+
+**[English](README.md) · [中文](README.zh-CN.md)**
 
 **视频：** [中文讲解 4K](docs/media/infrared-zh.mp4) · [English narration 4K](docs/media/infrared-en.mp4)
 
