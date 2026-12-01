@@ -3,77 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="把一束调制过的红外光对准摄像头。光流估计器会把这种闪烁当成运动，几十瓦就足以实时破坏光流场。">
-  <title>Infrared Attack · Shen You</title>
+  <meta name="description" content="把一束调制过的红外光对准摄像头。光流估计器会把闪烁当成运动，几十瓦就足以实时破坏光流场 —— 不需要碰网络、管线或软件。">
+  <title>Physically Real-time Infrared Attack against Optical Flow Estimation Networks · 游珅</title>
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="gold">
   <header class="mast">
     <nav class="wrap">
-      <a class="name" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
-      <div class="links">
-        <a href="#video">讲解视频</a><a href="#method">方法</a><a href="#results">结果</a>
-      </div>
+      <a class="name" href="https://youshengithub.github.io/zh/">游珅 <span>Shen You</span></a>
+      <div class="links"><a href="#video">视频</a><a href="#background">背景</a><a href="#method">方法</a><a href="#results">结果</a></div>
       <a class="lang" href="index.html" hreflang="en">English</a>
     </nav>
     <section class="wrap hero">
-      <p class="kicker">光流的物理世界攻击 · arXiv:2607.26651</p>
+      <p class="kicker">arXiv 2607.26651</p>
       <h1>Physically Real-time Infrared Attack against Optical Flow Estimation Networks</h1>
-      <p class="lead">把一束调制过的红外光对准摄像头。光流估计器会把这种闪烁当成运动，几十瓦就足以实时破坏光流场。</p>
-      <p class="byline">arXiv:2607.26651 · Shen You, Wei Jiang, Jiarui Liu, Yijian Ye, Qiuzhen Lin, Xiangtao Li, Ka-Chun Wong</p>
-      <div class="cta"><a class="btn primary" href="#video">观看讲解 ↓</a><a class="btn" href="https://arxiv.org/abs/2607.26651">arXiv</a><a class="btn" href="https://github.com/youshengithub/Infrared-Attack">代码仓库</a></div>
+      <p class="lead">把一束调制过的红外光对准摄像头。光流估计器会把闪烁当成运动，几十瓦就足以实时破坏光流场 —— 不需要碰网络、管线或软件。</p>
+      <p class="byline">同上 · arXiv 预印本</p>
+      <div class="cta">
+        <a class="btn primary" href="#video">观看讲解 ↓</a>
+        <a class="btn" href="https://github.com/youshengithub/Infrared-Attack">Code and recordings</a>
+        <a class="btn" href="https://arxiv.org/abs/2607.26651">arXiv</a>
+
+      </div>
     </section>
   </header>
+
   <main class="wrap">
     <section id="video">
-      <h2><span class="num">01</span>讲解视频</h2>
+      <div class="sec-head"><span class="num">01</span><h2>4K 讲解</h2><p>约四分钟，普通话旁白。</p></div>
       <figure>
         <div class="video-frame">
-          <video controls playsinline preload="none" poster="media/infrared.webp" aria-label="Infrared Attack 中文讲解视频">
+          <video controls playsinline preload="none" poster="media/infrared.webp" aria-label="Physically Real-time Infrared Attack against Optical Flow Estimation Networks">
             <source src="media/infrared-zh.mp4" type="video/mp4">
-            你的浏览器不支持 video 标签，可以直接下载 <a href="media/infrared-zh.mp4">MP4 文件</a>。
+            你的浏览器不支持 video 标签，可以直接下载 <a href="media/infrared-zh.mp4">MP4</a>.
           </video>
         </div>
-        <figcaption>4K 讲解（普通话旁白）：为什么闪烁的光源对光流网络来说和运动无法区分。</figcaption>
       </figure>
+    </section>
+
+    <section id="background">
+      <div class="sec-head"><span class="num">02</span><h2>难在哪</h2><p>论文要解决的问题。</p></div>
+      <div class="two-col">
+        <div>        <p class="body">光流建立在一个假设上：帧间的亮度变化来自物体运动。从 Lucas-Kanade 到最新的网络，每个估计器都继承了这个假设。</p>
+        <p class="body">调制过的红外光源从摄像头外部打破它：改变亮度，却什么都没动，网络无法分辨。由于扰动是从传感器进入的，相机后面跑的是哪个估计器都无所谓。</p></div>
+        <div class="callout">不是「数字生成再打印」那类攻击：对抗图案事先算好，由光源直接显示，视频流里从未被注入任何图像。</div>
+      </div>
     </section>
 
     <section id="method">
-      <h2><span class="num">02</span>方法</h2>
-            <p class="body">攻击发生在相机模型之外。</p>
-      <div class="points">
-        <div><strong>调制红外光源</strong><p>一种传感器看得见、人眼看不见的光源，切换速度足以逐帧产生影响。</p></div>
-        <div><strong>亮度被当成运动</strong><p>光流假设帧间亮度变化来自物体运动；这里什么都没动。</p></div>
-        <div><strong>无需任何接入</strong><p>不需要网络、视频管线或采集软件的权限 —— 只需要能照到镜头。</p></div>
+      <div class="sec-head"><span class="num">03</span><h2>怎么做的</h2><p>先把图案算好，剩下的交给光，按帧率跑。</p></div>
+      <figure class="fig-lg">
+        <img src="figures/with.png" alt="Physically Real-time Infrared Attack aga" loading="lazy">
+        <figcaption>攻击运行期间捕获的一帧。场景没变，亮度变了。</figcaption>
+      </figure>
+      <div class="steps" style="margin-top:22px;">
+<div class="step"><strong>调制红外光源</strong><p>一种传感器看得见、人眼看不见的光，切换速度足以逐帧产生影响。</p></div>
+<div class="step"><strong>预先算一批对抗图案</strong><p>离线针对目标估计器生成对抗样本；运行时只做选择与显示。</p></div>
+<div class="step"><strong>利用亮度与运动的混淆</strong><p>估计器把引入的闪烁归因为运动，光流场因此偏离真实运动。</p></div>
+<div class="step"><strong>不改动被攻击系统</strong><p>不改受害系统、不接触权重、也不在采集链路上装任何软件。</p></div>
       </div>
+    </section>
+
+    <section id="case">
+      <div class="sec-head"><span class="num">04</span><h2>长什么样</h2><p></p></div>
+      <p class="body">同一场景、同样的运动，两段录像：一段关灯，一段开图案。</p>
+      <div class="case">
+        <div class="case-card ">
+          <div class="tagline"><span>未受攻击</span><em>光流跟随物体</em></div>
+          <img src="figures/without.png" alt="" loading="lazy">
+<div class="note">估计出的光流场跟着物体走，这正是下游跟踪器所期待的。</div>        </div>
+        <div class="case-card bad">
+          <div class="tagline"><span>受攻击</span><em>光流被扭走</em></div>
+          <img src="figures/with.png" alt="" loading="lazy">
+<div class="note">光流场已经不再描述场景里的运动；跟踪器照它走就会走错。</div>        </div>
+      </div>
+      <p class="body" style="margin-top:14px;color:var(--muted);font-size:.86rem;">两帧取自仓库随附的实录，时间点相同。</p>
     </section>
 
     <section id="results">
-      <h2><span class="num">03</span>结果</h2>
-      <div class="metrics">
-      <div class="metric"><b>Real time</b><span>以帧率工作</span></div>
-      <div class="metric"><b>Black box</b><span>不需要模型内部</span></div>
-      <div class="metric"><b>Sensor-level</b><span>相机后任何估计器</span></div>
-    </div>
-      <p class="body">下面是物理装置上的实录：同一场景在受攻击与未受攻击时的对比，以及效果最好的一组配置。</p>
-      <p class="body">由于扰动是从传感器进入的，效果不取决于后端用哪个光流网络；论文测了多个网络，并报告对应的光流误差。</p>
-    </section>
-
-    <section id="recordings">
-      <h2><span class="num">04</span>实录</h2>
-      <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr));">
-      <figure>
-        <div class="video-frame"><video controls playsinline preload="none" src="demo/without_attack.mp4"></video></div>
-        <figcaption>未受攻击</figcaption>
-      </figure>
-      <figure>
-        <div class="video-frame"><video controls playsinline preload="none" src="demo/best_attack_performance.mp4"></video></div>
-        <figcaption>最佳攻击配置</figcaption>
-      </figure>
+      <div class="sec-head"><span class="num">05</span><h2>实验说明了什么</h2><p>数字均取自论文。</p></div>
+      <table class="kv kv-wide">
+          <tr><th>目标</th><td>光流估计网络（跟踪、里程计、自动驾驶的上游）</td></tr>
+          <tr><th>装置</th><td>物理装置：调制红外光源对准相机</td></tr>
+          <tr><th>变量</th><td>光照条件、物体运动速度、物体摆放位置</td></tr>
+          <tr><th>权限</th><td>无 —— 黑盒，作用于传感器层</td></tr>
+      </table>
+      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
+            <table class="tbl">
+              <caption>实录覆盖的条件。每一组都分别录了受攻击与未受攻击两个版本。</caption>
+              <thead><tr><th>条件</th><th>变化范围</th><th>观察到的效果</th></tr></thead>
+              <tbody>
+            <tr><td>Illumination</td><td>bright to dim</td><td>flow error persists</td></tr>
+            <tr><td>Object velocity</td><td>slow to fast</td><td>error grows with speed</td></tr>
+            <tr><td>Placement</td><td>centre and off-axis</td><td>works without re-aiming</td></tr>
+              </tbody>
+            </table>
+          </div></div>
+      <div class="gallery" style="margin-top:30px;">
+        <figure><img src="figures/without.png" alt="" loading="lazy"><figcaption>基线录像。</figcaption></figure>
+        <figure><img src="figures/with.png" alt="" loading="lazy"><figcaption>同一场景，攻击开启。</figcaption></figure>
       </div>
     </section>
 
+    <section id="takeaways">
+      <div class="sec-head"><span class="num">06</span><h2>带走三点</h2><p>用大白话说。</p></div>
+      <div class="takeaways">
+        <div class="take"><b>传感器就是攻击面</b><p>下游无法过滤掉它根本看不出异常的东西。</p></div>
+        <div class="take"><b>实时是设计出来的</b><p>图案预先算好，运行时开销就是刷新一次显示。</p></div>
+        <div class="take"><b>它能穿过物理信道</b><p>此前「数字转物理」的做法一打印就失效，这条路线不用打印。</p></div>
+      </div>
+    </section>
   </main>
+
   <footer>
     <div class="wrap">
       <span>游珅 · 研究演示</span>

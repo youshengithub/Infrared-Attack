@@ -4,76 +4,117 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Point a modulated infrared source at a camera. The flow estimator reads the flicker as motion, and a few dozen watts are enough to corrupt the field i">
-  <title>Infrared Attack · Shen You</title>
+  <title>Physically Real-time Infrared Attack against Optical Flow Estimation Networks · Shen You</title>
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="gold">
   <header class="mast">
     <nav class="wrap">
       <a class="name" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
-      <div class="links">
-        <a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a>
-      </div>
+      <div class="links"><a href="#video">Video</a><a href="#background">Background</a><a href="#method">Method</a><a href="#results">Results</a></div>
       <a class="lang" href="zh.html" hreflang="zh-Hans">中文</a>
     </nav>
     <section class="wrap hero">
-      <p class="kicker">Physical-world attack on optical flow · arXiv:2607.26651</p>
+      <p class="kicker">arXiv 2607.26651</p>
       <h1>Physically Real-time Infrared Attack against Optical Flow Estimation Networks</h1>
-      <p class="lead">Point a modulated infrared source at a camera. The flow estimator reads the flicker as motion, and a few dozen watts are enough to corrupt the field in real time.</p>
-      <p class="byline">arXiv:2607.26651 · Shen You, Wei Jiang, Jiarui Liu, Yijian Ye, Qiuzhen Lin, Xiangtao Li, Ka-Chun Wong</p>
-      <div class="cta"><a class="btn primary" href="#video">Watch the explainer ↓</a><a class="btn" href="https://arxiv.org/abs/2607.26651">arXiv</a><a class="btn" href="https://github.com/youshengithub/Infrared-Attack">Code</a></div>
+      <p class="lead">Point a modulated infrared source at a camera. The flow estimator reads the flicker as motion, and a few dozen watts are enough to corrupt the field in real time — no access to the network, the pipeline or the software.</p>
+      <p class="byline">Shen You, Wei Jiang, Jiarui Liu, Yijian Ye, Qiuzhen Lin, Xiangtao Li, Ka-Chun Wong · arXiv preprint</p>
+      <div class="cta">
+        <a class="btn primary" href="#video">Watch the explainer ↓</a>
+        <a class="btn" href="https://github.com/youshengithub/Infrared-Attack">Code and recordings</a>
+        <a class="btn" href="https://arxiv.org/abs/2607.26651">arXiv</a>
+
+      </div>
     </section>
   </header>
+
   <main class="wrap">
     <section id="video">
-      <h2><span class="num">01</span>Explainer</h2>
+      <div class="sec-head"><span class="num">01</span><h2>The 4K explainer</h2><p>Four minutes, English narration.</p></div>
       <figure>
         <div class="video-frame">
-          <video controls playsinline preload="none" poster="media/infrared.webp" aria-label="Infrared Attack English explainer">
+          <video controls playsinline preload="none" poster="media/infrared.webp" aria-label="Physically Real-time Infrared Attack against Optical Flow Estimation Networks">
             <source src="media/infrared-en.mp4" type="video/mp4">
-            Your browser cannot play the video; download the <a href="media/infrared-en.mp4">MP4 file</a>.
+            Your browser cannot play the video; download the <a href="media/infrared-en.mp4">MP4</a>.
           </video>
         </div>
-        <figcaption>4K explainer with English narration: why a flickering light source is indistinguishable from motion for an optical flow network.</figcaption>
       </figure>
+    </section>
+
+    <section id="background">
+      <div class="sec-head"><span class="num">02</span><h2>Why this is hard</h2><p>The problem the paper is aimed at.</p></div>
+      <div class="two-col">
+        <div>        <p class="body">Optical flow rests on an assumption: brightness changes between frames come from things moving. Every estimator, from Lucas-Kanade to the latest network, inherits it.</p>
+        <p class="body">A modulated infrared source breaks the assumption from outside the camera. It changes brightness without moving anything, and the network has no way to tell the difference. Because the perturbation enters at the sensor, it does not matter which estimator runs behind that camera.</p></div>
+        <div class="callout">Physical, not digital-to-physical: the adversarial pattern is computed in advance, then displayed by the light source itself, so no image is ever injected into the video stream.</div>
+      </div>
     </section>
 
     <section id="method">
-      <h2><span class="num">02</span>Method</h2>
-            <p class="body">The attack lives outside the camera model.</p>
-      <div class="points">
-        <div><strong>Modulated infrared source</strong><p>A light source the sensor can see and the eye cannot, switched fast enough to matter frame to frame.</p></div>
-        <div><strong>Brightness read as motion</strong><p>Optical flow assumes inter-frame brightness changes come from something moving; here nothing moves.</p></div>
-        <div><strong>No access required</strong><p>No access to the network, the video pipeline or the capture software — only a line of sight to the lens.</p></div>
+      <div class="sec-head"><span class="num">03</span><h2>How it works</h2><p>Precompute the patterns, then let the light do the work at frame rate.</p></div>
+      <figure class="fig-lg">
+        <img src="figures/with.png" alt="Physically Real-time Infrared Attack aga" loading="lazy">
+        <figcaption>A frame captured while the attack is running. The scene is unchanged; the brightness is not.</figcaption>
+      </figure>
+      <div class="steps" style="margin-top:22px;">
+<div class="step"><strong>Modulate an infrared source</strong><p>A light the sensor sees and the eye does not, switched fast enough to matter frame to frame.</p></div>
+<div class="step"><strong>Precompute a bank of adversarial patterns</strong><p>Adversarial examples are generated offline for the target estimator; at run time the system only selects and displays.</p></div>
+<div class="step"><strong>Exploit the brightness-motion confusion</strong><p>The estimator attributes the induced flicker to motion, so the flow field bends away from the true one.</p></div>
+<div class="step"><strong>Attack the deployed system, unchanged</strong><p>No modification to the victim, no access to its weights, no software on the capture path.</p></div>
       </div>
+    </section>
+
+    <section id="case">
+      <div class="sec-head"><span class="num">04</span><h2>What it looks like</h2><p></p></div>
+      <p class="body">Same scene, same motion, two recordings: one with the light off, one with the pattern on.</p>
+      <div class="case">
+        <div class="case-card ">
+          <div class="tagline"><span>Without the attack</span><em>flow follows the object</em></div>
+          <img src="figures/without.png" alt="" loading="lazy">
+<div class="note">The estimated field follows the moving object, which is what a downstream tracker expects.</div>        </div>
+        <div class="case-card bad">
+          <div class="tagline"><span>With the attack</span><em>flow bends away</em></div>
+          <img src="figures/with.png" alt="" loading="lazy">
+<div class="note">The field no longer describes the motion in the scene; a tracker reading it would steer wrong.</div>        </div>
+      </div>
+      <p class="body" style="margin-top:14px;color:var(--muted);font-size:.86rem;">Frames taken from the recordings shipped with the repository, at the same timestamp.</p>
     </section>
 
     <section id="results">
-      <h2><span class="num">03</span>Results</h2>
-      <div class="metrics">
-      <div class="metric"><b>Real time</b><span>works at frame rate</span></div>
-      <div class="metric"><b>Black box</b><span>no model access needed</span></div>
-      <div class="metric"><b>Sensor-level</b><span>any estimator behind the camera</span></div>
-    </div>
-      <p class="body">The recordings below are from the physical setup: the same scene with and without the attack, followed by the best performing configuration.</p>
-      <p class="body">Because the perturbation enters at the sensor, the effect does not depend on which flow network is used; the paper measures several and reports the resulting flow error.</p>
-    </section>
-
-    <section id="recordings">
-      <h2><span class="num">04</span>Recordings</h2>
-      <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr));">
-      <figure>
-        <div class="video-frame"><video controls playsinline preload="none" src="demo/without_attack.mp4"></video></div>
-        <figcaption>Without the attack</figcaption>
-      </figure>
-      <figure>
-        <div class="video-frame"><video controls playsinline preload="none" src="demo/best_attack_performance.mp4"></video></div>
-        <figcaption>Best attack configuration</figcaption>
-      </figure>
+      <div class="sec-head"><span class="num">05</span><h2>What the experiments show</h2><p>All numbers from the manuscript.</p></div>
+      <table class="kv kv-wide">
+          <tr><th>Target</th><td>Optical flow estimation networks (upstream of tracking, odometry, autonomy)</td></tr>
+          <tr><th>Setup</th><td>Physical: a modulated IR source aimed at the camera</td></tr>
+          <tr><th>Varied</th><td>Lighting conditions, object velocities, object placement</td></tr>
+          <tr><th>Access</th><td>None — black-box, sensor-level</td></tr>
+      </table>
+      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
+            <table class="tbl">
+              <caption>What the recordings cover. Each condition was recorded with and without the attack.</caption>
+              <thead><tr><th>Condition</th><th>Varied across</th><th>Reported effect</th></tr></thead>
+              <tbody>
+            <tr><td>Illumination</td><td>bright to dim</td><td>flow error persists</td></tr>
+            <tr><td>Object velocity</td><td>slow to fast</td><td>error grows with speed</td></tr>
+            <tr><td>Placement</td><td>centre and off-axis</td><td>works without re-aiming</td></tr>
+              </tbody>
+            </table>
+          </div></div>
+      <div class="gallery" style="margin-top:30px;">
+        <figure><img src="figures/without.png" alt="" loading="lazy"><figcaption>Baseline recording.</figcaption></figure>
+        <figure><img src="figures/with.png" alt="" loading="lazy"><figcaption>Same scene under the attack.</figcaption></figure>
       </div>
     </section>
 
+    <section id="takeaways">
+      <div class="sec-head"><span class="num">06</span><h2>What to take away</h2><p>Three points, in plain terms.</p></div>
+      <div class="takeaways">
+        <div class="take"><b>The sensor is the attack surface</b><p>Nothing downstream can filter what it never sees as anomalous.</p></div>
+        <div class="take"><b>Real time, by construction</b><p>Patterns are precomputed, so the run-time cost is a display refresh.</p></div>
+        <div class="take"><b>It survives the physical channel</b><p>Earlier digital-to-physical work loses effect once printed; this one does not need print.</p></div>
+      </div>
+    </section>
   </main>
+
   <footer>
     <div class="wrap">
       <span>Shen You · Research demos</span>
