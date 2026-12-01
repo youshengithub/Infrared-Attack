@@ -197,6 +197,8 @@ figure.ptab {
 }
 figure.ptab a { display: block; }
 figure.ptab img { display: block; width: 100%; height: auto; }
+figure.ptab.narrow img { max-width: 78%; margin: 0 auto; }
+@media (max-width: 760px) { figure.ptab.narrow img { max-width: 100%; } }
 figure.ptab figcaption {
   margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);
   font-size: .82rem; line-height: 1.6; color: var(--muted);
