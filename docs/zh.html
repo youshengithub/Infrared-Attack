@@ -81,24 +81,32 @@
     </section>
 
     <section id="results">
-      <div class="sec-head"><span class="num">05</span><h2>实验说明了什么</h2><p>数字均取自论文。</p></div>
+      <div class="sec-head"><span class="num">05</span><h2>实验说明了什么</h2><p>结果均取自论文原文，未做二次加工。</p></div>
       <table class="kv kv-wide">
           <tr><th>目标</th><td>光流估计网络（跟踪、里程计、自动驾驶的上游）</td></tr>
           <tr><th>装置</th><td>物理装置：调制红外光源对准相机</td></tr>
           <tr><th>变量</th><td>光照条件、物体运动速度、物体摆放位置</td></tr>
           <tr><th>权限</th><td>无 —— 黑盒，作用于传感器层</td></tr>
       </table>
-      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>实录覆盖的条件。每一组都分别录了受攻击与未受攻击两个版本。</caption>
-              <thead><tr><th>条件</th><th>变化范围</th><th>观察到的效果</th></tr></thead>
-              <tbody>
-            <tr><td>Illumination</td><td>bright to dim</td><td>flow error persists</td></tr>
-            <tr><td>Object velocity</td><td>slow to fast</td><td>error grows with speed</td></tr>
-            <tr><td>Placement</td><td>centre and off-axis</td><td>works without re-aiming</td></tr>
-              </tbody>
-            </table>
-          </div></div>
+      <div class="tbl-stack">
+        <figure class="ptab">
+          <a href="figures/tab1.webp" target="_blank" rel="noopener"><img src="figures/tab1.webp" alt="表 1" loading="lazy"></a>
+          <figcaption><b>表 1.</b> 消融：N-Vis、N-Per、N-Flash 与完整流程，在 RAFT 与 PWC-Net 上。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab2.webp" target="_blank" rel="noopener"><img src="figures/tab2.webp" alt="表 2" loading="lazy"></a>
+          <figcaption><b>表 2.</b> 十档物体运动速度（6 到 33 cm/s）下的表现。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab3.webp" target="_blank" rel="noopener"><img src="figures/tab3.webp" alt="表 3" loading="lazy"></a>
+          <figcaption><b>表 3.</b> 不同相机距离下的表现。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab4.webp" target="_blank" rel="noopener"><img src="figures/tab4.webp" alt="表 4" loading="lazy"></a>
+          <figcaption><b>表 4.</b> RAFT 不同迭代次数下的表现 —— 实时运行这条攻击的代价。</figcaption>
+        </figure>
+      </div>
+
       <div class="gallery" style="margin-top:30px;">
         <figure><img src="figures/without.png" alt="" loading="lazy"><figcaption>基线录像。</figcaption></figure>
         <figure><img src="figures/with.png" alt="" loading="lazy"><figcaption>同一场景，攻击开启。</figcaption></figure>

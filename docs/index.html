@@ -81,24 +81,32 @@
     </section>
 
     <section id="results">
-      <div class="sec-head"><span class="num">05</span><h2>What the experiments show</h2><p>All numbers from the manuscript.</p></div>
+      <div class="sec-head"><span class="num">05</span><h2>What the experiments show</h2><p>Results exactly as printed in the paper.</p></div>
       <table class="kv kv-wide">
           <tr><th>Target</th><td>Optical flow estimation networks (upstream of tracking, odometry, autonomy)</td></tr>
           <tr><th>Setup</th><td>Physical: a modulated IR source aimed at the camera</td></tr>
           <tr><th>Varied</th><td>Lighting conditions, object velocities, object placement</td></tr>
           <tr><th>Access</th><td>None — black-box, sensor-level</td></tr>
       </table>
-      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>What the recordings cover. Each condition was recorded with and without the attack.</caption>
-              <thead><tr><th>Condition</th><th>Varied across</th><th>Reported effect</th></tr></thead>
-              <tbody>
-            <tr><td>Illumination</td><td>bright to dim</td><td>flow error persists</td></tr>
-            <tr><td>Object velocity</td><td>slow to fast</td><td>error grows with speed</td></tr>
-            <tr><td>Placement</td><td>centre and off-axis</td><td>works without re-aiming</td></tr>
-              </tbody>
-            </table>
-          </div></div>
+      <div class="tbl-stack">
+        <figure class="ptab">
+          <a href="figures/tab1.webp" target="_blank" rel="noopener"><img src="figures/tab1.webp" alt="Table 1" loading="lazy"></a>
+          <figcaption><b>Table 1.</b> Ablation: N-Vis, N-Per, N-Flash, and the full pipeline, on RAFT and PWC-Net.</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab2.webp" target="_blank" rel="noopener"><img src="figures/tab2.webp" alt="Table 2" loading="lazy"></a>
+          <figcaption><b>Table 2.</b> Performance at ten object speeds, 6 to 33 cm/s.</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab3.webp" target="_blank" rel="noopener"><img src="figures/tab3.webp" alt="Table 3" loading="lazy"></a>
+          <figcaption><b>Table 3.</b> Performance at different camera distances.</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab4.webp" target="_blank" rel="noopener"><img src="figures/tab4.webp" alt="Table 4" loading="lazy"></a>
+          <figcaption><b>Table 4.</b> Performance at different RAFT iteration numbers — the cost of running the attack in real time.</figcaption>
+        </figure>
+      </div>
+
       <div class="gallery" style="margin-top:30px;">
         <figure><img src="figures/without.png" alt="" loading="lazy"><figcaption>Baseline recording.</figcaption></figure>
         <figure><img src="figures/with.png" alt="" loading="lazy"><figcaption>Same scene under the attack.</figcaption></figure>
